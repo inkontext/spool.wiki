@@ -110,11 +110,12 @@ var constructors = {
 ```
 Then we can set up our client object. Client object is something like the Server in your server-side script. It is a parent to everything and holds everything together. It holds its own handler and more.
 
-// Initializing client
+```
 var client = Client({
     keyToConstructor: constructors,
     FPS: 60, // default also 60, just wanted to brag that there is this feature
 })
+```
 
 ### Start client
 
