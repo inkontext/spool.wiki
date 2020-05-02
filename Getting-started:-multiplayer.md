@@ -1,8 +1,8 @@
 # Getting started: multiplayer
 
-## Getting spool
+## Getting Spool
 
-Spool is based on node.js so you need to install it. After you create your own repository you should add spool as a submodule. Spool won't work until you do npm install. It uses many packages and packages are part of .gitignore.
+Spool is based on node.js so you need to install it. After you create your own repository you should add Spool as a submodule. Spool won't work until you do npm install. It uses many packages and packages are part of .gitignore.
 ```
 git submodule add https://github.com/sixkey/spool.git spool
 cd spool
@@ -23,7 +23,7 @@ var {
 ```
 
 ### Server
-Each multiplayer application in spool needs a Server object. Server object is responsible for handling and serving files, handler, game loop and basically everything
+Each multiplayer application in Spool needs a Server object. Server object is responsible for handling and serving files, handler, game loop and basically everything
 
 First we need to designate certain folders to be public. Spool creates its own public folder that can be accessed via /spool. These public folders are served to the client and their content is, you guessed it, public. That means that anybody can see this files and code. 
 **The first folder in this array should contain the index.html file that is served to the client.**
@@ -41,7 +41,7 @@ var server = Server({
 
 ### Player
 
-Every game written in spool requires that you give each client a player object. This player doesn't have to be active but needs to be created. It represents the client connected to the server. Its constructor is used by the server and is used upon connection. Its ID is the same as the ID of the socket this player uses.
+Every game written in Spool requires that you give each client a player object. This player doesn't have to be active but needs to be created. It represents the client connected to the server. Its constructor is used by the server and is used upon connection. Its ID is the same as the ID of the socket this player uses.
 
 You should base your game objects in our entity. An Entity is an abstract concept of a game object and holds many variables needed for the game to function correctly.
 
@@ -153,4 +153,4 @@ Server started on port: 2000
 
 Open your browser of choice (for now we do tests on chrome) and type in localhost:2000.
 
-You should see a circle on your client and a id in your server console.
+You should see a player as a circle on your client and his id in your server console.
