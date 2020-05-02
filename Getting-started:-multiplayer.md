@@ -76,7 +76,7 @@ server.fullStart(Player);
 The first thing we need to write is our index.html file. Spool is currently in early stages so we don't have any javascript packaging system, thus you need to import all the necessary js files you'll need. 
 ```
 <html>
-<!--- your head of choice>
+<!--- your head of choice-->
 <body style="overflow:hidden; padding:0px; margin:0px">
     <!--You need to include this socket.io script-->
     <script src="/socket.io/socket.io.js"></script>
