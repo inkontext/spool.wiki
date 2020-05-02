@@ -49,6 +49,10 @@ You should base your game objects in our entity. An Entity is an abstract concep
 var Player = (initPack = {}) => { 
     var self = Entity({
         objectType: "Player",
+
+        width: 20,
+        height: 20,
+ 
         ...initPack
     });
     
@@ -126,3 +130,27 @@ After creating client you need to init it and start the game loop, the reason wh
 client.socketInit()
 client.startGameLoop()
 ```
+
+## First start
+
+After you move to the folder that contains the server script, start it via nodemon (not required but recommended for debug)
+```
+nodemon yourserver.js
+```
+
+Your console should tell you that the server was started and on what ported it started.
+```
+EXRESS SERVER START
+Express serving "C:\dev\spool-boilerplate/examplelocal/index.html" as the root html file
+Express static using C:\dev\spool-boilerplate/examplelocal as /examplelocal
+Express static using C:\dev\spool-boilerplate/public as /public  
+Express static using C:\dev\spool-boilerplate/textures as /textures
+Express static using C:\dev\spool-boilerplate/maps as /maps      
+EXRESS SERVER STARTED
+
+Server started on port: 2000
+```
+
+Open your browser of choice (for now we do tests on chrome) and type in localhost:2000.
+
+You should see a circle on your client and a id in your server console.
