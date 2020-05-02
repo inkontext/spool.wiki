@@ -14,10 +14,11 @@ npm install
 
 ### Importing 
 
-Each part that we mention needs to be imported from the spoolserver.js via require
+Each part that is coming from spoolserver needs to be imported.
 ```
 var {
-    Server
+    Server,
+    Entity
 } = require('./spool/spoolserver.js');
 ```
 
