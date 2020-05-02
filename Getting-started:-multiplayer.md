@@ -1,5 +1,3 @@
-# Getting started: multiplayer
-
 ## Getting Spool
 
 Spool is based on node.js so you need to install it. After you create your own repository you should add Spool as a submodule. Spool won't work until you do npm install. It uses many packages and packages are part of .gitignore.
