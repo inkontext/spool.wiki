@@ -54,7 +54,7 @@ var Player = (initPack = {}) => {
         ...initPack
     });
     
-    console.log("Player created: ${self.id}");
+    console.log(`Player created: ${self.id}`);
 
     return self;
 }
