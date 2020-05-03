@@ -33,6 +33,19 @@ keyListener.onKeyDown = (e) => {
 }
 ```
 
+## Client: customization
+
+KeyboardListener sends both keyup and keydown to server. You can change this via initObject in MouseListener's constructor.
+
+```
+keyListener = KeyboardListener(client, {
+    additionalKeyListeners,
+    activeTypes: ['keydown']
+})
+```
+
+** Not recommended because it will break the movement system. Your server won't be able to tell that you released a button** 
+
 ## Server-side
 
 Now we need to catch this message on our server. We use our own message codes to send this key inputs (spoolmessages.js). Server object that we talked about in the getting started handlers keyboard inputs, so the only thing you need to do is set a callback.
