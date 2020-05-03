@@ -39,13 +39,13 @@ var constructors = {
 
 First, we need to import ObjectSpanwer from either spoolserver.js or spoolengine.js and then initialize it via constructor
 
-```
+```javascript
 var {
     ObjectSpawner
 } = require('./spool/spoolserver.js');
 ```
 
-```
+```javascript
 var objSpawner = ObjectSpawner(server.handler, constructors);
 ```
 
@@ -55,14 +55,14 @@ var objSpawner = ObjectSpawner(server.handler, constructors);
 
 You can create an n amount of objects in a certain radius from point cx, cy. Let's spawn 5 boxes in a circle with radius 1000 and 5 big boxes.
 
-```
+```javascript
 objSpawner.spawnInRadius('Box', 100, 100, -500, 0);
 objSpawner.spawnInRadius('BigBox', 100, 100, 0, 0);
 ```
 
 ### Spawn in a rectangle
 
-```
+```javascript
 objSpawner.spawnInRectangle('Box', 100, 400, -100, 200, 200);
 ```
 
@@ -70,7 +70,7 @@ objSpawner.spawnInRectangle('Box', 100, 400, -100, 200, 200);
 
 Let's spawn a simple level using ObjectSpawner. The first thing we need is to set the grid size. We will be spawning image from rgba map like png. Each pixel represents one unit of space and we need what this unit is.
 
-```
+```javascript
 objSpawner.gx = 100;
 objSpawner.gy = 100;
 ```
@@ -79,7 +79,7 @@ Create your map, and put it into some folder. Remember that these folders are re
 
 Now we need to define what pixel color means in terms of our object spawner keys that we defined earlier. Let's do something simple and make white pixels normal box and red pixels big boxes with black as a background.
 
-```
+```javascript
 var colorToKey = {
     'ffffff': 'Box',
     'ff0000': 'BigBox'
@@ -88,7 +88,7 @@ var colorToKey = {
 
 Finally, we can spawn our objects using ObjectSpawner.spawnFromImageMap
 
-```
+```javascript
 objSpawner.spawnFromImageMap('./maps/map.png', colorToKey);
 ```
 
@@ -100,7 +100,7 @@ First, we need to define what colors represent what zone type. Object spawner cr
 
 Let's define the color to zoneType dictionary.
 
-```
+```javascript
 var colorToZoneType = {
     'ffffff': 'Room'
 }
@@ -108,20 +108,20 @@ var colorToZoneType = {
 
 Now we can use this dictionary combined with our bitmap to spawn our zones.
 
-```
+```javascript
 objSpawner.addZonesFromImage('./maps/map.png', colorToKey);
 ```
 
 Now that our zones are created we can spawn objects in this zone. If you supply a very irregular map, you'll see the results better. Images are not loaded in a synchronous way. That means that if you write the following code, it won't work.
 
-```
+```javascript
 objSpawner.addZonesFromImage('./maps/map.png', colorToKey);
 objSpawner.spawnInZone('Box', 100, 'Room');
 ```
 
 The reason is that addZonesFromImage calls FileReader to loadImage and sets callback when that happens and returns nothing. That means that getting the zone still isn't finished and you are already trying to spawnInZone. That's the reason why addZonesFromImage has a callback. This callback is executed after the zones are loaded.
 
-```
+```javascript
 objSpawner.addZonesFromImage('./maps/zone_map.png', colorToZoneType, () => {
     objSpawner.spawnInZone('Box', 100, 'Room');
 });

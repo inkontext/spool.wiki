@@ -13,7 +13,7 @@ npm install
 ### Importing 
 
 Each part that is coming from spoolserver needs to be imported.
-```
+```javascript
 var {
     Server,
     Entity
@@ -25,12 +25,12 @@ Each multiplayer application in Spool needs a Server object. Server object is re
 
 First we need to designate certain folders to be public. Spool creates its own public folder that can be accessed via /spool. These public folders are served to the client and their content is, you guessed it, public. That means that anybody can see this files and code. 
 **The first folder in this array should contain the index.html file that is served to the client.**
-```
+```javascript
 var publicDirectiories = ['/htmlfolder', '/public', '/textures'];
 ```
 
 Then we create our server. Server needs initObject - object that is assigned to the server in the beginning, __dirname - root folder of the project and array of directories that are relative to the root folder 
-```
+```javascript
 var server = Server({
     port: 2000, // if not defined 2000
     TPS: 65, // if not defined 60
@@ -43,7 +43,7 @@ Every game written in Spool requires that you give each client a player object. 
 
 You should base your game objects in our entity. An Entity is an abstract concept of a game object and holds many variables needed for the game to function correctly.
 
-```
+```javascript
 var Player = (initPack = {}) => { 
     var self = Entity({
         objectType: "Player",
@@ -65,7 +65,8 @@ var Player = (initPack = {}) => {
 Of course, the "game" we've written is simple, but it can give you the basic idea of how the game works. We need to start our server and write some client code. First let's start the server.
 
 fullStart is a function that contains every possible function needed to do a full start (surprise). It starts the express server that servers your files, then it creates the socket listeners and so on, and then it starts a game loop.
-```
+
+```javascript
 server.fullStart(Player);
 ```
 
@@ -74,7 +75,7 @@ server.fullStart(Player);
 ### Index.html
 
 The first thing we need to write is our index.html file. Spool is currently in early stages so we don't have any javascript packaging system, thus you need to import all the necessary js files you'll need. 
-```
+```html
 <html>
 <!--- your head of choice-->
 <body style="overflow:hidden; padding:0px; margin:0px">
@@ -104,7 +105,7 @@ const - constructor function of your object
 defs - object that is assigned to the object upon creation
 ...
 
-```
+```javascript
 var constructors = {
     'Player': {
         const: ClientEntity
@@ -113,7 +114,7 @@ var constructors = {
 ```
 Then we can set up our client object. Client object is something like the Server in your server-side script. It is a parent to everything and holds everything together. It holds its own handler and more.
 
-```
+```javascript
 var client = Client({
     keyToConstructor: constructors,
     FPS: 60, // default also 60, just wanted to brag that there is this feature
@@ -124,7 +125,7 @@ var client = Client({
 
 After creating client you need to init it and start the game loop, the reason why we don't a full start is that more often than not, you need to do these steps separately.
 
-```
+```javascript
 client.socketInit()
 client.startGameLoop()
 ```

@@ -7,7 +7,7 @@ Listening to the keyboard is very easy in Spool. All you need to do is create a 
 
 You can use onKeyDown or onKeyUp to catch these events if you want to do some custom handling.
 
-```
+```javascript
 keyListener = KeyboardListener(client)
 keyListener.initListener()
 keyListener.onKeyDown = (e) => {
@@ -17,7 +17,7 @@ keyListener.onKeyDown = (e) => {
 
 The way inputsending works in spool is that KeyboardListener holds a dictionary keyListeners that contains keys representing key codes and required actions. If you want some custom message to be sent upon pressing a key u define it in rather easy manor.
 
-```
+```javascript
 var additionalKeyListeners = {
     69: { inputMessage: "hahafunny" } //69 = e
 } 
@@ -25,7 +25,7 @@ var additionalKeyListeners = {
 
 Now we need to submit this dictionary to our keyListener. We replace the code from before with this code. Notice that we surround the additionalKeyListeners with {}. That's because we don't want to assign its values to the key listener but rather assigned additionalKeyListeners as one key (same as writing {additionalKeyListeners: additionalKeyListeners}
 
-```
+```javascript
 keyListener = KeyboardListener(client, {additionalKeyListeners})
 keyListener.initListener()
 keyListener.onKeyDown = (e) => {
@@ -37,7 +37,7 @@ keyListener.onKeyDown = (e) => {
 
 KeyboardListener sends both keyup and keydown to server. You can change this via initObject in MouseListener's constructor.
 
-```
+```javascript
 keyListener = KeyboardListener(client, {
     additionalKeyListeners,
     activeTypes: ['keydown']
@@ -52,7 +52,7 @@ Now we need to catch this message on our server. We use our own message codes to
 
 data - contains inputId (message we were sending) and value (true or false)
 
-```
+```javascript
 server.keyEvent = (data, socket, player) => {
     console.log(data.inputId, data.value);
 }
@@ -67,7 +67,7 @@ hahafunny false
 
 If you play around with wasd you'll see that there are already some keyboard listeners present from the start. These keys are handled by the server natively and are sent to the player. Let's add an update function to the player so we can see it. Add this code to your player.
 
-```
+```javascript
 var superUpdate = self.update;
 self.update = () => {
     superUpdate();
@@ -79,7 +79,7 @@ At first you'll receive a bunch of undefined because no input was ever present, 
 
 You can create a simple movement.
 
-```
+```javascript
 var superUpdate = self.update;
 self.update = () => {
     superUpdate();   

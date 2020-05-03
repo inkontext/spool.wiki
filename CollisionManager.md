@@ -6,7 +6,7 @@ CollisionManager is a manager that is appended to the handler.managers or handle
  
 Let's start by creating a simple box entity so we can test our collision
 
-```
+```javascript
 var Box = (initPack = {}) => {
     var self = Entity({
 
@@ -41,7 +41,7 @@ b - array of objects that are checked with objects
 
 this means that if object A with objectType from 'a' collides with object B that has objectType in 'b', object A is moved to the position that is outside of the bounds.
 
-```
+```javascript
 var colPairs = [
     { a: ['Player'], b: ['Box'] }
 ]
@@ -49,7 +49,7 @@ var colPairs = [
 
 Make sure to ipmort your CollisionManager 
 
-```
+```javascript
 var {
     CollisionManager
 } = require('./spool/spoolserver.js');
@@ -57,7 +57,7 @@ var {
 
 Now we need to create out collision manager and add it to the handler. Notice that colPairs is wrapped in {} because it is a single key in initObject object.
 
-```
+```javascript
 var collisionManager = CollisionManager({
         colPairs
     },
@@ -73,7 +73,7 @@ Difference between managers and preManagers is that managers act after update an
 
 Let's say you want your player to interact with objects, but you don't want him to be blocked by said object. You want something like non-solid collision detection. You can make this work by adding `solid: false` to your colPair.
 
-```
+```javascript
 var colPairs = [
     { a: ['Player'], b: ['Box'], solid: false}
 ]
@@ -81,7 +81,7 @@ var colPairs = [
 
 Even though it may seem that we just remove the collsion, we didn't. This collision is now checked and evaluated, but not acted upon. You need to define what you want to happen on this collision. We make this work by adding `func: (a, b, col) => {}` to our colPair. Let's eat the box with our player and add its content to the player by making him larger.
 
-```
+```javascript
 var colPairs = [{
     a: ['Player'],
     b: ['Box'],
@@ -101,7 +101,7 @@ var colPairs = [{
 
 You'll see that our player ate the box, but his size may not have changed. If it didn't change, try to open up new window and connec to the same localhost. You'll see that the player infact grew. We discussed why this is in our Entity wiki. You need to either add width and height to your update pack or even better for situations like this you can use the asyncUpdatePackage. This package is sent to the client only if it has a content, and after it is sent, it is emptied. That means you send this package only once.
 
-```
+```javascript
 var colPairs = [{
     a: ['Player'],
     b: ['Box'],
@@ -132,7 +132,7 @@ Let's write simple exception that allows our player to go throught the box if he
 
 We can create this exception by checking if the previous y of our objectt is bigger than its current y.
 
-```
+```javascript
 var colPairs = [{
     a: ['Player'],
     b: ['Box'],
@@ -144,7 +144,7 @@ var colPairs = [{
 
 The difference between exception and solid exception is that solid exception still executes collision function. Let's see the difference for ourselves.
 
-```
+```javascript
 var colPairs = [{
     a: ['Player'],
     b: ['Box'],
@@ -159,7 +159,7 @@ var colPairs = [{
 
 This code doesn't produce the messsage collision if your player moves downwards.
 
-```
+```javascript
 var colPairs = [{
     a: ['Player'],
     b: ['Box'],

@@ -6,7 +6,7 @@ Handling mouse inputs is very easy and similar to handling the keyboard. The cli
 
 First we need to initialize MouseListener.
 
-```
+```javascript
 mouseListener = MouseListener(client)
 mouseListener.initListener()
 mouseListener.onMouseDown = (e) => {
@@ -18,13 +18,13 @@ The problem with this mouse listener is that it tells the server position of the
 
 For this reason we need to transform these coords. Mouse listener has a 'mouseCoordTransformation' parameter that is a transformation callback (x, y) => point{x: x, y:y}. You can set this callback to be whatever callback you want. If you want the MouseListener to work with our camera, we recommend to use Camera.inverseTransformPoint. It's the inverse of the operation used in rendering.
 
-```
+```javascript
 mouseListener.mouseCoordTransformation = client.camera.inverseTransformPoint;
 ```
 
 Now we changed the way, mouse handles coordinates. We can catch these transformed coordinates in our onMouseDown callback.
 
-```
+```javascript
 mouseListener.onMouseDown = (e, x, y) => {
     console.log(x, y);
 }
@@ -38,7 +38,7 @@ We are building a multiplayer game so we care about handling this information on
 
 MouseListener sends both mousedown and mouseup to server from buttons 0 and 2 at the start. You can change this via initObject in MouseListener's constructor.
 
-```
+```javascript
 mouseListener = MouseListener(client, {
     activeButtons: [0],
     activeTypes: ['mousedown']
@@ -52,7 +52,7 @@ Now we need to catch the events on our server. The reason why we do it this way,
 Again we need to only set a callback to the server. 
 data - x (x coord of the mouse event), y (y coord of the mouse event), value (mousedown is true and mouseup is false)
 
-```
+```javascript
 server.mouseEvent = (data, socket, player) => {
     console.log(data.x, data.y, data.value);
 }
