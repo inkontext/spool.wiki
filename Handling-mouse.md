@@ -34,6 +34,17 @@ You'll see that if you click on your player it will be roughly 0 0 (if you follo
 
 We are building a multiplayer game so we care about handling this information on server. Spool sends the information to the server automatically and if you set your transformation function, it will be used.
 
+## Client: customization
+
+MouseListener sends both mousedown and mouseup to server from buttons 0 and 2 at the start. You can change this via initObject in MouseListener's constructor.
+
+```
+mouseListener = MouseListener(client, {
+    activeButtons: [0],
+    activeTypes: ['mousedown']
+})
+``` 
+
 ## Server-side
 
 Now we need to catch the events on our server. The reason why we do it this way, is so you can verify if the input is valid. 
