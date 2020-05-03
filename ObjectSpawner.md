@@ -6,7 +6,7 @@ Object spawner is an Object that allows you to spawn objects more conveniently.
 
 The first thing we need to do is to tell the ObjectSpawner what do mean when you say you want to spawn "fruit" or "player". The reason why we don't use object type to spawn objects is because you can make multiple keys that spawn the same object, but with different parameters.
 
-```
+```javascript
 var Box = (initPack = {}) => {
     var self = Entity({
         width: 50,
