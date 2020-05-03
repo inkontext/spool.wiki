@@ -1,0 +1,92 @@
+## Introduction
+
+## Client-side
+
+Listening to the keyboard is very easy in Spool. All you need to do is create a keyboard listener. KeyboardListener needs client to communicate with the server (it sends the input to the server automatically). 
+.initListener() creates the callbacks that catch the events from the browser
+
+You can use onKeyDown or onKeyUp to catch these events if you want to do some custom handling.
+
+```
+keyListener = KeyboardListener(client)
+keyListener.initListener()
+keyListener.onKeyDown = (e) => {
+    console.log(e);
+}
+```
+
+The way inputsending works in spool is that KeyboardListener holds a dictionary keyListeners that contains keys representing key codes and required actions. If you want some custom message to be sent upon pressing a key u define it in rather easy manor.
+
+```
+var additionalKeyListeners = {
+    69: { inputMessage: "hahafunny" } //69 = e
+} 
+```
+
+Now we need to submit this dictionary to our keyListener. We replace the code from before with this code (additionalKeyListeners added to the constructor).
+
+```
+keyListener = KeyboardListener(client, additionalKeyListeners)
+keyListener.initListener()
+keyListener.onKeyDown = (e) => {
+    console.log(e);
+}
+```
+
+## Server-side
+
+Now we need to catch this message on our server. We use our own message codes to send this key inputs (spoolmessages.js). Server object that we talked about in the getting started handlers keyboard inputs, so the only thing you need to do is set a callback.
+
+data - contains inputId (message we were sending) and value (true or false)
+
+```
+server.keyEvent = (data, socket, player) => {
+    console.log(data.inputId, data.value);
+}
+```
+
+If you press 'e' you should see a message on server that says 
+
+```
+hahafunny true
+hahafunny false
+```
+
+If you play around with wasd you'll see that there are already some keyboard listeners present from the start. These keys are handled by the server natively and are sent to the player. Let's add an update function to the player so we can see it. Add this code to your player.
+
+```
+var superUpdate = self.update;
+self.update = () => {
+    superUpdate();
+    console.log(self.pressedLeft, self.pressedUp, self.pressedRight, self.pressedDown);
+}
+```
+
+At first you'll receive a bunch of undefined because no input was ever present, after pressing keys these values will change to true and false.
+
+You can create a simple movement.
+
+```
+var superUpdate = self.update;
+self.update = () => {
+    if (self.pressedLeft) {
+        self.x -= 10;
+    }
+    if (self.pressedRight) {
+        self.x += 10;
+    }
+    if (self.pressedUp) {
+        self.y += 10;
+    }
+    if (self.pressedDown) {
+        self.y -= 10;
+    }
+
+    superUpdate();    
+}
+```
+
+** In spool axes don't work the same on game plane and on the UI plane. Game works on normal mathematical axes. That means that y++ is up and y-- is down x-- is left and x++ is right. UI plane works like normal software that means y++ is down. The reason is that spool was created based on angles and it is easier to imagine these angles in normal mathematical plane. These cooridnates are translated by camera in camera.transformPoint(x, y) **
+
+Your player should move around.
+
