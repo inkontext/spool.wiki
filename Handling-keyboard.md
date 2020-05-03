@@ -82,6 +82,7 @@ You can create a simple movement.
 ```
 var superUpdate = self.update;
 self.update = () => {
+    superUpdate();   
     if (self.pressedLeft) {
         self.x -= 10;
     }
@@ -93,9 +94,7 @@ self.update = () => {
     }
     if (self.pressedDown) {
         self.y -= 10;
-    }
-
-    superUpdate();    
+    } 
 }
 ```
 Your player should move around.
