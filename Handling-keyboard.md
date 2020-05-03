@@ -23,10 +23,10 @@ var additionalKeyListeners = {
 } 
 ```
 
-Now we need to submit this dictionary to our keyListener. We replace the code from before with this code (additionalKeyListeners added to the constructor).
+Now we need to submit this dictionary to our keyListener. We replace the code from before with this code. Notice that we surround the additionalKeyListeners with {}. That's because we don't want to assign its values to the key listener but rather assigned additionalKeyListeners as one key (same as writing {additionalKeyListeners: additionalKeyListeners}
 
 ```
-keyListener = KeyboardListener(client, additionalKeyListeners)
+keyListener = KeyboardListener(client, {additionalKeyListeners})
 keyListener.initListener()
 keyListener.onKeyDown = (e) => {
     console.log(e);
