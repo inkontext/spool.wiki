@@ -1,7 +1,7 @@
 ## Introduction
 
-##Client-side
-
+## Client-side
+ 
 Listening to the keyboard is very easy in Spool. All you need to do is create a keyboard listener. KeyboardListener needs client to communicate with the server (it sends the input to the server automatically). 
 .initListener() creates the callbacks that catch the events from the browser
 
