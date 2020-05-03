@@ -44,7 +44,7 @@ keyListener = KeyboardListener(client, {
 })
 ```
 
-** Not recommended because it will break the movement system. Your server won't be able to tell that you released a button** 
+** Not recommended because it will break the movement system. Your server won't be able to tell that you released a button ** 
 
 ## Server-side
 
