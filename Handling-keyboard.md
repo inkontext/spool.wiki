@@ -1,4 +1,4 @@
-##Introduction
+## Introduction
 
 ##Client-side
 
@@ -87,3 +87,4 @@ self.update = () => {
 ```
 Your player should move around.
 
+**In spool axes don't work the same on a game plane and on the UI plane. The game works on normal mathematical axes. That means that y++ is up and y-- is down x-- is left and x++ is right. UI plane works like normal software that means y++ is down. The reason is that spool was created based on angles and it is easier to imagine these angles in the normal mathematical plane. These coordinates are translated by the camera in camera.transformPoint(x, y)**
