@@ -18,7 +18,7 @@ var Fruit = (initPack = {}) => {
 }
 ```
 
-We created a object. The problem is that it has no width or height, its color is always red and objectType is BLANK_ENTITY. Let's change that via adding stuff to the initObject of the entity.
+We created an object. The problem is that it has no width or height, its color is always red and objectType is BLANK_ENTITY. Let's change that via adding stuff to the initObject of the entity.
 
 ```
 var Fruit = (initPack = {}) => {
@@ -36,7 +36,7 @@ var Fruit = (initPack = {}) => {
 }
 ```
 
-Our fruit is still red, let's change that via SpoolMath.randomHsvColor(sat, val). First we need to import SpoolMath. We have two options. First is to require SpoolMath directly from its file. 
+Our fruit is still red, let's change that via SpoolMath.randomHsvColor(sat, val). First, we need to import SpoolMath. We have two options. The first is to require SpoolMath directly from its file. 
 
 ```
 var {
@@ -63,17 +63,17 @@ You can log this fruit to see what's inside. We created our fruit but we have to
 ```
 server.handler.add(fruit);
 ```
-Our fruit has coords of 0 0 because those are the default coordinates. We haven't redefined them yet. This is the reason why we gave our Fruit initObject in the constructor. We can use it to override object's value.
+Our fruit has coords of 0 0 because those are the default coordinates. We haven't redefined them yet. This is the reason why we gave our Fruit initObject in the constructor. We can use it to override the object's value.
 
 ```
 var fruit = Fruit({x: 20, y: 20})
 ```
 
-Our fruit is on the server, but client can't handle it yet.
+Our fruit is on the server, but the client can't handle it yet.
 
 ### Let's see our fruit on client
 
-First we need to tell our client what to do with our Fruit. We can make this happen via constructors dictionary that we created in our Getting Started Multiplayer.
+First, we need to tell our client what to do with our Fruit. We can make this happen via the constructors dictionary that we created in our Getting Started Multiplayer.
 
 ```
 var constructors = {
@@ -88,9 +88,9 @@ var constructors = {
 
 ### Making our fruit more interesting
 
-The way fruit communicates its parameters with the client is via initPack and updatePack. InitPack is a package that is sent to the server after the object is created and is sent only once. UpdatePack is a package that is sent every update (there is some optimalization but basically every update where it is neeeded). 
+The way fruit communicates its parameters with the client is via initPack and updatePack. InitPack is a package that is sent to the server after the object is created and is sent only once. UpdatePack is a package that is sent every update (there is some optimization but basically every update where it is needed). 
 
-Let's override our update function. First we need to archive our update function.
+Let's override our update function. First, we need to archive our update function.
 
 ```
 var Fruit = (initPack = {}) => {
@@ -121,7 +121,7 @@ self.update = () => {
 ...
 ```
 
-Your fruit should move to the right. If we do the same thing with width it won't work util we refresh our page.
+Your fruit should move to the right. If we do the same thing with width it won't work until we refresh our page.
 
 ```
 ...
@@ -132,7 +132,7 @@ self.update = () => {
 ...
 ```
 
-The reason is because width is only in the initPack not in the updatePack. After refresh we recoonect and handler sends our initPacks of all the objects. If we want to add our width to updatePack it is very simple. First we need to archive the updatePack the same way we did with the udpate.
+The reason is that width is only in the initPack not in the updatePack. After refresh we reconnect and handler sends our initPacks of all the objects. If we want to add our width to updatePack it is very simple. First, we need to archive the updatePack the same way we did with the update.
 
 ```
 var superSelf = {
@@ -180,7 +180,7 @@ Our fruit has a name. Let's show it to the client.
 
 ## Making custom client entity
 
-We defined to client what to do if he receives an object with 'Fruit' as its objectType. We may want to create a custom entity that renders things differently than just a circle. Let's create a custom ClientEntity.
+We defined to the client what to do if he receives an object with 'Fruit' as its objectType. We may want to create a custom entity that renders things differently than just a circle. Let's create a custom ClientEntity.
 
 ```
 var Fruit = (initPack = {}) => { 
@@ -226,7 +226,7 @@ Because we are in a game we need to transform our object's position.
 var point = camera.transformPoint(self.x, self.y);
 ```
 
-Now we can render the name to this point with some offset. This point represents cooridnates on the screen so they are in the standart form. Meaning 0 0 is upper-left corner and y++ is down. Thus if we want to show fruits name above it, we can do so via offseting the y by -20.
+Now we can render the name to this point with some offset. This point represents coordinates on the screen so they are in the standard form. Meaning 0 0 is upper-left corner and y++ is down. Thus if we want to show fruits name above it, we can do so via offsetting the y by -20.
 
 self.render = (ctx, camera) => { 
     superSelf.render(ctx, camera);
