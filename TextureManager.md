@@ -1,6 +1,6 @@
 ## Introduction
 
-If you can add textures to your object, we recommend using TextureManager. TextureManager is an object that takes care of loading, slicing and managing sprites. Of course you can use FileReader and it may be a little easier at first, but this approach isn't very scalable.
+If you can add textures to your object, we recommend using TextureManager. TextureManager is an object that takes care of loading, slicing, and managing sprites. Of course, you can use FileReader and it may be a little easier at first, but this approach isn't very scalable.
 
 ## Box
 
@@ -172,7 +172,7 @@ var Tree = (initPack = {}) => {
 }
 ```
 
-Tree is the same as box, except the ObjectType is different so we can make our life easier by inheriting the Box in tree.
+A tree is the same thing as a box, except the ObjectType is different so we can make our life easier by inheriting the Box in tree's constructor.
 
 Let's define a simple object spawner so we can spawn a group of objects in an easy way.
 
@@ -189,7 +189,7 @@ objectSpawner.spawnInRadius('Box', 20, 100, 200, 0);
 objectSpawner.spawnInRadius('Tree', 20, 100, -200, 0);
 ```
 
-On client define what's tree
+On client define what's a tree
 
 ```js
 var constructors = {
@@ -215,7 +215,7 @@ var constructors = {
 }
 ```
 
-Finally, update our sheets and texturing dict. Our texture now has 4 columns and two rows. First two rows are for the box the second two are for tree.
+Finally, update our sheets and texturing dict. Our texture now has 4 columns and two rows. The first two rows are for the box the second two are for the tree.
 
 ```js
 var sheets = {
@@ -250,6 +250,6 @@ Our Boxes and trees:
 
 We changed the box_sheet to sprite_sheet because there are more things than a box, and introduced x,y,xx,yy into our texturingDict. x and y are coordinates of your upper left texture of the new subsheet, xx and yy are coordinates of your lower right texture of the new subsheet, this way you can divide one sheet into multiple sheets for objects.
 
-Our final result should something like this:
+Our final result should look something like this:
 
-<img src="images/texturemanager_sharedsheets.png" height="150">
+<img src="images/texturemanager_sharedsheets.png" height="250">
