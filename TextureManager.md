@@ -67,9 +67,10 @@ var sheets = {
     }
 };
 ```
-<style>
+<style
+  type="text/css">
 img {
-image-rendering: pixelated"
+image-rendering: pixelated;
 }
 </style>
 <img src="images/texturemanager_boxsingle.png" width="120">
