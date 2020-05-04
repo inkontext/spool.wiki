@@ -69,9 +69,9 @@ var sheets = {
 ```
 <style
   type="text/css">
-img {
-image-rendering: pixelated;
-}
+h1 {color:red;}
+
+p {color:blue;}
 </style>
 <img src="images/texturemanager_boxsingle.png" width="120">
 
