@@ -68,7 +68,7 @@ var sheets = {
 };
 ```
 
-[[images/texturemanager_boxsingle.png]]
+[[images/texturemanager_boxsingle.png| width=100]]
 
 Now we need to define what object uses what sheet (or even subimage of that sheet)
 
