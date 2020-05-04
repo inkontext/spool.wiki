@@ -68,6 +68,7 @@ var sheets = {
 };
 ```
 Our box: 
+
 <img src="images/texturemanager_boxsingle.png" height="120">
 
 
@@ -129,6 +130,7 @@ var sheets = {
 ```
 
 Our boxes: 
+
 <img src="images/texturemanager_box.png" height="120">
 
 If we start this code, the first texture in the sheet will be chosen every time. To use the other textures we need to object's textureId.
