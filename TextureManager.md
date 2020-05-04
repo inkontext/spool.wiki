@@ -67,9 +67,9 @@ var sheets = {
     }
 };
 ```
-[[
-
+Our box: 
 <img src="images/texturemanager_boxsingle.png" height="120">
+
 
 The way we define this dictionary is that the key is the objectType of the object we want to texture, src is the name or the key of the sheet we are trying to grab the texture from. For now, we have a sheet with one row and one column, so we don't need to define any subsheet (will be discussed later)
 
@@ -128,6 +128,9 @@ var sheets = {
 };
 ```
 
+Our boxes: 
+<img src="images/texturemanager_box.png" height="120">
+
 If we start this code, the first texture in the sheet will be chosen every time. To use the other textures we need to object's textureId.
 
 Let's use a random textureId. You'll be able to see the results better if you use object spawner to spawn a group of boxes. 
@@ -161,7 +164,7 @@ var sheets = {
     'sprite_sheet': { 
         src: '/textures/sprite.png',
         r: 2,
-        c: 2,
+        c: 4,
     }
 };
 
@@ -182,5 +185,9 @@ var texturingDict = {
     }
 };
 ```
+
+Our Boxes and trees
+
+<img src="images/texturemanager_sprites.png" height="120">
 
 We changed the box_sheet to sprite_sheet because there are more things than a box, and introduced x,y,xx,yy into our texturingDict. x and y are coordinates of your upper left texture of the new subsheet, xx and yy are coordinates of your lower right texture of the new subsheet, this way you can divide one sheet into multiple sheets for objects.
