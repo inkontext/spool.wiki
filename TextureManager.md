@@ -67,14 +67,9 @@ var sheets = {
     }
 };
 ```
-<img alt='box' src="images/texturemanager_boxsingle.png" width="120">
+[[
 
-img[alt=thumbnail] {
-   width:150px;
-   height:100px;
-}
-
-Now we need to define what object uses what sheet (or even subimage of that sheet)
+<img src="images/texturemanager_boxsingle.png" height="120">
 
 The way we define this dictionary is that the key is the objectType of the object we want to texture, src is the name or the key of the sheet we are trying to grab the texture from. For now, we have a sheet with one row and one column, so we don't need to define any subsheet (will be discussed later)
 
