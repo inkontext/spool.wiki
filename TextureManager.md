@@ -71,8 +71,6 @@ Our box:
 
 <img src="images/texturemanager_boxsingle.png" height="120">
 
-
-
 The way we define this dictionary is that the key is the objectType of the object we want to texture, src is the name or the key of the sheet we are trying to grab the texture from. For now, we have a sheet with one row and one column, so we don't need to define any subsheet (will be discussed later)
 
 ```js
@@ -134,9 +132,6 @@ Our boxes:
 
 <img src="images/texturemanager_box.png" height="120">
 
-
-
-
 If we start this code, the first texture in the sheet will be chosen every time. To use the other textures we need to object's textureId.
 
 Let's use a random textureId. You'll be able to see the results better if you use object spawner to spawn a group of boxes. 
@@ -164,6 +159,63 @@ This approach is problematic in the fact that every player will see the box in a
 ## Shared sheets
 
 Let's say that you have multiple objects in your sheet. That means that you want to assign only a subsheets to your objects. We can achieve this in our texturingDict
+
+Let's define a tree first so we can see what's happening.
+
+```js
+var Tree = (initPack = {}) => {
+    var self = Box({
+        objectType: 'Tree',
+        ...initPack
+    });
+    return self;
+}
+```
+
+Tree is the same as box, except the ObjectType is different so we can make our life easier by inheriting the Box in tree.
+
+Let's define a simple object spawner so we can spawn a group of objects in an easy way.
+
+```js
+var objectSpawner = ObjectSpawner(server.handler, {
+    'Box': {
+        const: Box
+    },
+    'Tree': {
+        const: Tree
+    }
+});
+objectSpawner.spawnInRadius('Box', 20, 100, 200, 0);
+objectSpawner.spawnInRadius('Tree', 20, 100, -200, 0);
+```
+
+On client define what's tree
+
+```js
+var constructors = {
+    'Player': {
+        const: ClientEntity
+    },
+    'Box': {
+        const: SpriteEntity,
+        defs: {
+            onConstructorFinished: (self) => {
+                self.textureId = SpoolMath.randomInt(0, 3);
+            }
+        }
+    },
+    'Tree': {
+        const: SpriteEntity,
+        defs: {
+            onConstructorFinished: (self) => {
+                self.textureId = SpoolMath.randomInt(0, 3);
+            }
+        }
+    }
+}
+```
+
+Finally, update our sheets and texturing dict. Our texture now has 4 columns and two rows. First two rows are for the box the second two are for tree.
 
 ```js
 var sheets = {
@@ -196,7 +248,8 @@ Our Boxes and trees:
 
 <img src="images/texturemanager_sprites.png" height="120">
 
-
-
-
 We changed the box_sheet to sprite_sheet because there are more things than a box, and introduced x,y,xx,yy into our texturingDict. x and y are coordinates of your upper left texture of the new subsheet, xx and yy are coordinates of your lower right texture of the new subsheet, this way you can divide one sheet into multiple sheets for objects.
+
+Our final result should something like this:
+
+<img src="images/texturemanager_sharedsheets.png" height="150">
