@@ -68,7 +68,7 @@ var sheets = {
 };
 ```
 
-<img src="images/texturemanager_boxsingle.png" width="120" style="image-rendering: pixelated;">
+<img src="images/texturemanager_boxsingle.png" width="120" image-rendering= "pixelated">
 
 Now we need to define what object uses what sheet (or even subimage of that sheet)
 
