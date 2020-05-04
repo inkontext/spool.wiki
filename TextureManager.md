@@ -67,13 +67,12 @@ var sheets = {
     }
 };
 ```
-<style
-  type="text/css">
-h1 {color:red;}
+<img alt='box' src="images/texturemanager_boxsingle.png" width="120">
 
-p {color:blue;}
-</style>
-<img src="images/texturemanager_boxsingle.png" width="120">
+img[alt=thumbnail] {
+   width:150px;
+   height:100px;
+}
 
 Now we need to define what object uses what sheet (or even subimage of that sheet)
 
