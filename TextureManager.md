@@ -56,7 +56,7 @@ First things first, we need to load our textures. We can do so by defining a dic
 
 In our case we have a sheet that contains one row and one column, we can define our box_texture by doing the following. (the name of the sheet can be anything you want)
 
-**Make sure your folder is public, we discussed this in our (Getting started multiplayer)[https://github.com/sixkey/spool/wiki/Getting-started-multiplayer]**
+**Make sure your folder is public, we discussed this in our [Getting started multiplayer](https://github.com/sixkey/spool/wiki/Getting-started-multiplayer)**
 
 ```js
 var sheets = { 
@@ -67,10 +67,9 @@ var sheets = {
     }
 };
 ```
+[[
 
-[[images/texturemanager_boxsingle.png]]
-
-Now we need to define what object uses what sheet (or even subimage of that sheet)
+<img src="images/texturemanager_boxsingle.png" height="120">
 
 The way we define this dictionary is that the key is the objectType of the object we want to texture, src is the name or the key of the sheet we are trying to grab the texture from. For now, we have a sheet with one row and one column, so we don't need to define any subsheet (will be discussed later)
 
