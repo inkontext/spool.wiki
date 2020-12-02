@@ -54,14 +54,20 @@ var objSpawner = ObjectSpawner(server.handler, constructors);
 ### Spawn in radius 
 
 You can create an n amount of objects in a certain radius from point cx, cy. Let's spawn 5 boxes in a circle with radius 1000 and 5 big boxes.
-
+```javascript
+spawnInRadius = (key, amount, radius, cx = 0, cy = 0)
+```
+example:
 ```javascript
 objSpawner.spawnInRadius('Box', 100, 100, -500, 0);
 objSpawner.spawnInRadius('BigBox', 100, 100, 0, 0);
 ```
 
 ### Spawn in a rectangle
-
+```javascript
+spawnInRectangle = (key, amount, x, y, width, height)
+```
+example: 
 ```javascript
 objSpawner.spawnInRectangle('Box', 100, 400, -100, 200, 200);
 ```
