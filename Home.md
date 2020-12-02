@@ -11,7 +11,3 @@ Check out the [Getting Started Multiplayer](https://github.com/sixkey/spool/wiki
 5. [Collision manager](https://github.com/sixkey/spool/wiki/CollisionManager)
 6. [ObjectSpawner](https://github.com/sixkey/spool/wiki/ObjectSpawner)
 
-## Kontext
-
-Check our page over at [inkontext.xyz](http://inkontext.xyz)
-
